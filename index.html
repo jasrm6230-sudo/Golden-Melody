@@ -14,7 +14,9 @@
         </header>
 
         <div class="track-info">
-            <div class="album-placeholder">🎵</div>
+            <div class="album-placeholder">
+                <div class="inner-circle"></div>
+            </div>
             <h2 id="songTitle">اختر أغنية للبدء</h2>
             <p id="songArtist">مشغل الصوت الخفيف</p>
         </div>
@@ -29,71 +31,130 @@
         </div>
 
         <div class="main-controls">
-            <button id="prevBtn" class="icon-btn">⏮️</button>
-            <button id="playPauseBtn" class="icon-btn play-btn">▶️</button>
-            <button id="nextBtn" class="icon-btn">⏭️</button>
+            <button id="prevBtn" class="icon-btn">السابق</button>
+            <button id="playPauseBtn" class="icon-btn play-btn">تشغيل</button>
+            <button id="nextBtn" class="icon-btn">التالي</button>
         </div>
 
         <div class="file-actions">
-            <label for="fileInput" class="btn">📁 إضافة ملفات (كل الصيغ)</label>
-            <!-- دعم كل الصيغ الصوتية -->
+            <label for="fileInput" class="btn">إضافة ملفات صوتية</label>
             <input type="file" id="fileInput" multiple accept=".mp3,.wav,.ogg,.aac,.flac,.m4a,.opus,audio/*" hidden>
-            <button id="toggleAdvancedBtn" class="btn">🎛️ لوحة التحكم</button>
-        </div>
-
-        <div id="advancedPanel" class="advanced-panel hidden">
-            <div class="tabs">
-                <button class="tab-btn active" data-target="tab-eq">EQ</button>
-                <button class="tab-btn" data-target="tab-spatial">Spatial</button>
-                <button class="tab-btn" data-target="tab-dynamics">Dynamics</button>
-            </div>
-
-            <!-- EQ Tab -->
-            <div id="tab-eq" class="tab-content active">
-                <div class="eq-container" id="eqSliders">
-                    <!-- سيتم توليد 10 شرائح بواسطة JS -->
-                </div>
-                <div class="control-group">
-                    <label>الباص (Psycho-Bass) <span id="bassVal">0%</span></label>
-                    <input type="range" id="psychoBass" min="0" max="100" value="0">
-                </div>
-            </div>
-
-            <!-- Spatial Tab -->
-            <div id="tab-spatial" class="tab-content">
-                <div class="control-group">
-                    <label>توسيع الستيريو <span id="widenerVal">100%</span></label>
-                    <input type="range" id="widener" min="0" max="200" value="100">
-                </div>
-                <div class="control-group">
-                    <label>تأخير Haas (يمين) <span id="haasVal">0ms</span></label>
-                    <input type="range" id="haasDelay" min="0" max="30" value="0">
-                </div>
-                <div class="control-group">
-                    <label>تغذية متقاطعة <span id="crossfeedVal">0%</span></label>
-                    <input type="range" id="crossfeed" min="0" max="100" value="0">
-                </div>
-            </div>
-
-            <!-- Dynamics Tab -->
-            <div id="tab-dynamics" class="tab-content">
-                <div class="control-group">
-                    <label>الصدى (Reverb) <span id="reverbVal">0%</span></label>
-                    <input type="range" id="reverb" min="0" max="100" value="0">
-                </div>
-                <div class="control-group">
-                    <label>مستوى الحماية (Limiter)</label>
-                    <select id="limiterMode">
-                        <option value="safe">آمن (Safe)</option>
-                        <option value="medium">متوسط (Medium)</option>
-                        <option value="raw">خام (Raw)</option>
-                    </select>
-                </div>
-            </div>
+            <button id="openSettingsBtn" class="btn">إعدادات الصوت المتقدمة</button>
         </div>
 
         <div class="playlist-container">
             <ul id="playlist"></ul>
+        </div>
+    </div>
+
+    <!-- القائمة السفلية (Bottom Drawer) -->
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+    <div class="drawer" id="settingsDrawer">
+        <div class="drawer-handle"></div>
+        <div class="drawer-header">
+            <h2>إعدادات الصوت</h2>
+            <button class="close-btn" id="closeSettingsBtn">إغلاق</button>
+        </div>
+        
+        <div class="drawer-content">
+            <!-- Equalizer Section -->
+            <div class="settings-section">
+                <h3 class="section-title">المعادل الرسومي (10-band EQ)</h3>
+                <div class="eq-presets">
+                    <button class="preset-btn active" data-preset="flat">مسطح</button>
+                    <button class="preset-btn" data-preset="bass">جهير</button>
+                    <button class="preset-btn" data-preset="vocal">صوتي</button>
+                    <button class="preset-btn" data-preset="rock">روك</button>
+                    <button class="preset-btn" data-preset="electronic">إلكتروني</button>
+                </div>
+                <div class="eq-container" id="eqSliders"></div>
+            </div>
+
+            <!-- Spatial Section -->
+            <div class="settings-section">
+                <h3 class="section-title">الصوت المكاني (Spatial)</h3>
+                
+                <div class="control-group">
+                    <label>توسيع الستيريو <span id="widenerVal">100%</span></label>
+                    <input type="range" id="widener" min="0" max="200" value="100">
+                </div>
+
+                <div class="control-group">
+                    <label>تغذية متقاطعة (Crossfeed) <span id="crossfeedVal">0%</span></label>
+                    <input type="range" id="crossfeed" min="0" max="100" value="0">
+                </div>
+
+                <h4 class="sub-title">تأثير Haas (ستيريو قسري)</h4>
+                <div class="grid-2">
+                    <div class="control-group">
+                        <label>تأخير اليسار <span id="haasLVal">0ms</span></label>
+                        <input type="range" id="haasL" min="0" max="30" step="0.1" value="0">
+                    </div>
+                    <div class="control-group">
+                        <label>تأخير اليمين <span id="haasRVal">0ms</span></label>
+                        <input type="range" id="haasR" min="0" max="30" step="0.1" value="0">
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label>فلتر الترددات العالية للمؤجل (LPF) <span id="haasLPFVal">20000Hz</span></label>
+                    <input type="range" id="haasLPF" min="500" max="20000" step="100" value="20000">
+                </div>
+            </div>
+
+            <!-- Dynamics Section -->
+            <div class="settings-section">
+                <h3 class="section-title">الديناميكية والتضخيم</h3>
+                
+                <div class="control-group">
+                    <label>جهير سايكو (Psycho-Bass) <span id="bassVal">0%</span></label>
+                    <input type="range" id="psychoBass" min="0" max="100" value="0">
+                </div>
+                <div class="control-group">
+                    <label>تردد القطع (Crossover) <span id="crossVal">120Hz</span></label>
+                    <input type="range" id="crossover" min="60" max="200" step="5" value="120">
+                </div>
+                <div class="control-group">
+                    <label>الصدى (Reverb) <span id="reverbVal">0%</span></label>
+                    <input type="range" id="reverb" min="0" max="100" value="0">
+                </div>
+
+                <div class="control-group">
+                    <label>مستوى الحماية (Limiter)</label>
+                    <select id="limiterMode">
+                        <option value="safe">آمن - حماية كاملة</option>
+                        <option value="medium">متوسط - توازن</option>
+                        <option value="raw">خام - أقصى تضخيم</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Balance & Speed Section -->
+            <div class="settings-section">
+                <h3 class="section-title">التوازن والتحكم</h3>
+                
+                <div class="grid-2">
+                    <div class="control-group">
+                        <label>مستوى اليسار <span id="balLVal">100%</span></label>
+                        <input type="range" id="balL" min="0" max="200" value="100">
+                    </div>
+                    <div class="control-group">
+                        <label>مستوى اليمين <span id="balRVal">100%</span></label>
+                        <input type="range" id="balR" min="0" max="200" value="100">
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <label>سرعة التشغيل <span id="speedVal">1.0x</span></label>
+                    <input type="range" id="speed" min="50" max="200" value="100">
+                </div>
+
+                <div class="control-group row-group">
+                    <label>تطبيع الجهارة (Normalization)</label>
+                    <input type="checkbox" id="normToggle" class="toggle-checkbox">
+                </div>
+            </div>
+            
+            <div class="bottom-spacer"></div>
         </div>
     </div>
 
