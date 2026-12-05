@@ -1,212 +1,318 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-  <meta name="theme-color" content="#08080C">
-  <title>Silver Player — Mobile Edition</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <meta name="theme-color" content="#050508">
+    <title>SILVER — Premium Audio</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <main class="app">
-    <section class="player">
-      <header class="player-header">
-        <h1 class="logo">SILVER</h1>
-        <p class="tagline" id="statusText">Premium Audio Engine</p>
-      </header>
+    <div class="bg-glow"></div>
+    <div class="bg-glow second"></div>
 
-      <div class="artwork">
-        <div class="artwork-inner">
-          <canvas id="visualizer"></canvas>
-        </div>
-      </div>
+    <main class="app">
+        <header class="app-header">
+            <div class="logo-wrap">
+                <span class="logo-text">SILVER</span>
+                <span class="logo-tag">PREMIUM</span>
+            </div>
+            <button class="header-btn" id="openDrawer" aria-label="إعدادات">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                </svg>
+            </button>
+        </header>
 
-      <div class="track">
-        <h2 id="songTitle">اختر ملفاً صوتياً</h2>
-        <p id="songArtist">Silver Mobile Engine</p>
-      </div>
+        <section class="album-area">
+            <div class="album-glow"></div>
+            <div class="album-ring" id="albumRing">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <circle cx="50" cy="50" r="48" fill="none" stroke="url(#ringGrad)" stroke-width="0.8"/>
+                    <defs>
+                        <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#E8E8F2" stop-opacity="0.9"/>
+                            <stop offset="50%" stop-color="#E8E8F2" stop-opacity="0.2"/>
+                            <stop offset="100%" stop-color="#E8E8F2" stop-opacity="0.9"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <div class="album-art" id="albumArt">
+                <canvas id="visualizer"></canvas>
+            </div>
+        </section>
 
-      <div class="progress">
-        <div class="waveform-wrap">
-          <canvas id="waveform"></canvas>
-          <div class="playhead" id="playhead"></div>
-          <div class="seek-overlay" id="seekOverlay"></div>
-        </div>
-        <div class="time-row">
-          <span id="currentTime">0:00</span>
-          <span id="duration">0:00</span>
-        </div>
-      </div>
+        <section class="track-info">
+            <h1 class="track-title" id="songTitle">Silver Player</h1>
+            <p class="track-artist" id="songArtist">ارفع ملفاً صوتياً للبدء</p>
+        </section>
 
-      <div class="lyrics" id="lyricsBox">
-        <p id="lyricsLine">ارفع ملف SRT أو LRC لكلمات متزامنة</p>
-      </div>
+        <section class="waveform-section">
+            <canvas id="waveform"></canvas>
+            <div class="playhead" id="playhead"></div>
+            <div class="seek-tap" id="seekTap"></div>
+            <div class="time-row">
+                <span id="currentTime">0:00</span>
+                <span id="duration">0:00</span>
+            </div>
+        </section>
 
-      <div class="controls">
-        <button class="ctrl" id="shuffleBtn" data-state="off">خلط</button>
-        <button class="ctrl" id="prevBtn">السابق</button>
-        <button class="ctrl ctrl-primary" id="playPauseBtn">تشغيل</button>
-        <button class="ctrl" id="nextBtn">التالي</button>
-        <button class="ctrl" id="repeatBtn" data-state="off">تكرار</button>
-      </div>
+        <section class="lyrics" id="lyricsBox">
+            <span id="lyricsLine">♪ ارفع SRT أو LRC للكلمات المتزامنة</span>
+        </section>
 
-      <div class="volume-row">
-        <span class="label">الصوت</span>
-        <input type="range" id="volumeSlider" min="0" max="100" value="80" aria-label="مستوى الصوت">
-        <span class="val" id="volumeValue">80</span>
-      </div>
+        <section class="controls">
+            <button class="ctrl" id="shuffleBtn" aria-label="خلط">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <polyline points="16 3 21 3 21 8"/>
+                    <line x1="4" y1="20" x2="21" y2="3"/>
+                    <polyline points="21 16 21 21 16 21"/>
+                    <line x1="15" y1="15" x2="21" y2="21"/>
+                    <line x1="4" y1="4" x2="9" y2="9"/>
+                </svg>
+            </button>
+            <button class="ctrl" id="prevBtn" aria-label="السابق">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+            </button>
+            <button class="ctrl ctrl-play" id="playPauseBtn" aria-label="تشغيل">
+                <svg viewBox="0 0 24 24" fill="currentColor" id="playIcon"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <button class="ctrl" id="nextBtn" aria-label="التالي">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>
+            </button>
+            <button class="ctrl" id="repeatBtn" aria-label="تكرار">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <polyline points="17 1 21 5 17 9"/>
+                    <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                    <polyline points="7 23 3 19 7 15"/>
+                    <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+                </svg>
+            </button>
+        </section>
 
-      <div class="actions">
-        <label for="fileInput" class="btn">إضافة أغانٍ</label>
-        <input type="file" id="fileInput" multiple accept=".mp3,.wav,.ogg,.aac,.flac,.m4a,.opus,audio/*" hidden>
-        <label for="lyricsInput" class="btn btn-ghost">رفع الكلمات</label>
-        <input type="file" id="lyricsInput" accept=".srt,.lrc,.txt" hidden>
-        <button class="btn btn-accent" id="openSettings">إعدادات الصوت</button>
-      </div>
+        <section class="volume-section">
+            <svg class="vol-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            </svg>
+            <input type="range" id="volumeSlider" min="0" max="100" value="80" aria-label="مستوى الصوت">
+            <span class="vol-value" id="volumeValue">80</span>
+        </section>
 
-      <section class="playlist-section">
-        <div class="playlist-header">
-          <span>قائمة التشغيل</span>
-          <span id="playlistCount">0</span>
-        </div>
-        <ul class="playlist" id="playlist">
-          <li class="playlist-empty">لا توجد أغانٍ بعد</li>
-        </ul>
-      </section>
+        <section class="quick-pills">
+            <button class="pill" data-tab="enhance">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                </svg>
+                <span>تضخيم</span>
+            </button>
+            <button class="pill" data-tab="spatial">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="2" y1="12" x2="22" y2="12"/>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                </svg>
+                <span>مكاني</span>
+            </button>
+            <button class="pill" data-tab="eq">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <line x1="4" y1="21" x2="4" y2="14"/>
+                    <line x1="4" y1="10" x2="4" y2="3"/>
+                    <line x1="12" y1="21" x2="12" y2="12"/>
+                    <line x1="12" y1="8" x2="12" y2="3"/>
+                    <line x1="20" y1="21" x2="20" y2="16"/>
+                    <line x1="20" y1="12" x2="20" y2="3"/>
+                    <line x1="1" y1="14" x2="7" y2="14"/>
+                    <line x1="9" y1="8" x2="15" y2="8"/>
+                    <line x1="17" y1="16" x2="23" y2="16"/>
+                </svg>
+                <span>معادل</span>
+            </button>
+            <label class="pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                <span>ملفات</span>
+                <input type="file" id="fileInput" multiple accept=".mp3,.wav,.ogg,.aac,.flac,.m4a,.opus,audio/*" hidden>
+            </label>
+        </section>
 
-      <footer class="footer">
-        <span>Media Session · Gestures · SRT / LRC</span>
-      </footer>
-    </section>
-  </main>
+        <section class="playlist-section">
+            <div class="playlist-header">
+                <span>قائمة التشغيل</span>
+                <span id="playlistCount" class="count">0</span>
+            </div>
+            <ul class="playlist" id="playlist">
+                <li class="playlist-empty">لم تُضف أغانٍ بعد</li>
+            </ul>
+        </section>
+    </main>
 
-  <div class="drawer-overlay" id="drawerOverlay"></div>
+    <div class="drawer-overlay" id="drawerOverlay"></div>
 
-  <aside class="drawer" id="drawer" aria-hidden="true">
-    <div class="drawer-handle" id="drawerHandle"></div>
-    <div class="drawer-header">
-      <h2>إعدادات الصوت المتقدمة</h2>
-      <button class="close-btn" id="closeDrawer">إغلاق</button>
-    </div>
-
-    <div class="tabs" role="tablist">
-      <button class="tab active" data-tab="eq" role="tab">المعادل</button>
-      <button class="tab" data-tab="spatial" role="tab">المكاني</button>
-      <button class="tab" data-tab="dynamics" role="tab">الديناميكية</button>
-      <button class="tab" data-tab="enhance" role="tab">التعزيز</button>
-      <button class="tab" data-tab="balance" role="tab">التوازن</button>
-    </div>
-
-    <div class="drawer-body">
-
-      <section class="tab-panel active" data-panel="eq">
-        <h3 class="panel-title">المعادل الرسومي — 10 باند</h3>
-        <div class="presets" id="eqPresets">
-          <button class="preset active" data-preset="flat">مسطح</button>
-          <button class="preset" data-preset="bass">جهير</button>
-          <button class="preset" data-preset="vocal">صوتي</button>
-          <button class="preset" data-preset="rock">روك</button>
-          <button class="preset" data-preset="electronic">إلكتروني</button>
-        </div>
-        <div class="eq-container" id="eqSliders"></div>
-      </section>
-
-      <section class="tab-panel" data-panel="spatial">
-        <h3 class="panel-title">توسيع الستيريو</h3>
-        <div class="row">
-          <label>العرض <span class="badge" id="widenerVal">100%</span></label>
-          <input type="range" id="widenerSlider" min="0" max="200" value="100">
-        </div>
-
-        <h3 class="panel-title">تأثير Haas</h3>
-        <div class="grid-2">
-          <div class="row">
-            <label>تأخير يسار <span class="badge" id="haasLVal">0.0ms</span></label>
-            <input type="range" id="haasLSlider" min="0" max="30" step="0.1" value="0">
-          </div>
-          <div class="row">
-            <label>تأخير يمين <span class="badge" id="haasRVal">18.0ms</span></label>
-            <input type="range" id="haasRSlider" min="0" max="30" step="0.1" value="18">
-          </div>
-        </div>
-        <div class="row">
-          <label>فلتر التأخير <span class="badge" id="haasLPFVal">12000Hz</span></label>
-          <input type="range" id="haasLPFSlider" min="500" max="20000" step="100" value="12000">
-        </div>
-
-        <h3 class="panel-title">تغذية متقاطعة</h3>
-        <div class="row">
-          <label>الشدة <span class="badge" id="crossfeedVal">0%</span></label>
-          <input type="range" id="crossfeedSlider" min="0" max="100" value="0">
-        </div>
-      </section>
-
-      <section class="tab-panel" data-panel="dynamics">
-        <h3 class="panel-title">مستوى الحماية (Limiter)</h3>
-        <div class="limiter-group">
-          <button class="limiter-btn active" data-mode="safe">آمن</button>
-          <button class="limiter-btn" data-mode="medium">متوسط</button>
-          <button class="limiter-btn" data-mode="raw">خام</button>
-        </div>
-
-        <h3 class="panel-title">تطبيع الجهارة</h3>
-        <div class="row row-inline">
-          <label>تفعيل التطبيع</label>
-          <input type="checkbox" id="normToggle" class="toggle" checked>
-        </div>
-
-        <h3 class="panel-title">سرعة التشغيل</h3>
-        <div class="row">
-          <label>السرعة <span class="badge" id="speedVal">1.00x</span></label>
-          <input type="range" id="speedSlider" min="50" max="200" value="100">
-        </div>
-      </section>
-
-      <section class="tab-panel" data-panel="enhance">
-        <h3 class="panel-title">جهير سايكو</h3>
-        <div class="row">
-          <label>الشدة <span class="badge" id="bassVal">0%</span></label>
-          <input type="range" id="bassSlider" min="0" max="100" value="0">
-        </div>
-        <div class="row">
-          <label>تردد القطع <span class="badge" id="crossVal">120Hz</span></label>
-          <input type="range" id="crossoverSlider" min="60" max="200" step="5" value="120">
+    <aside class="drawer" id="drawer" aria-hidden="true">
+        <div class="drawer-handle"></div>
+        <div class="drawer-header">
+            <h2>إعدادات الصوت</h2>
+            <button class="close-btn" id="closeDrawer" aria-label="إغلاق">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
         </div>
 
-        <h3 class="panel-title">الصدى</h3>
-        <div class="row">
-          <label>الشدة <span class="badge" id="reverbVal">0%</span></label>
-          <input type="range" id="reverbSlider" min="0" max="100" value="0">
+        <div class="drawer-tabs">
+            <button class="dtab active" data-tab="eq">المعادل</button>
+            <button class="dtab" data-tab="spatial">المكاني</button>
+            <button class="dtab" data-tab="dynamics">الديناميكية</button>
+            <button class="dtab" data-tab="enhance">التعزيز</button>
+            <button class="dtab" data-tab="balance">التوازن</button>
         </div>
 
-        <h3 class="panel-title">التضخيم</h3>
-        <div class="row">
-          <label>المستوى <span class="badge" id="boostVal">1.0x</span></label>
-          <input type="range" id="boostSlider" min="0" max="100" value="0">
+        <div class="drawer-body">
+            <!-- EQ -->
+            <div class="panel active" data-panel="eq">
+                <div class="presets" id="eqPresets">
+                    <button class="preset active" data-preset="flat">مسطح</button>
+                    <button class="preset" data-preset="bass">جهير</button>
+                    <button class="preset" data-preset="vocal">صوتي</button>
+                    <button class="preset" data-preset="rock">روك</button>
+                    <button class="preset" data-preset="electronic">إلكتروني</button>
+                </div>
+                <div class="eq-container" id="eqSliders"></div>
+            </div>
+
+            <!-- Spatial -->
+            <div class="panel" data-panel="spatial">
+                <div class="setting">
+                    <div class="setting-head">
+                        <span>توسيع الستيريو</span>
+                        <span class="value" id="widenerVal">100%</span>
+                    </div>
+                    <input type="range" id="widenerSlider" min="0" max="200" value="100">
+                </div>
+                <div class="group-title">تأثير Haas</div>
+                <div class="grid-2">
+                    <div class="setting">
+                        <div class="setting-head">
+                            <span>يسار</span>
+                            <span class="value" id="haasLVal">0.0ms</span>
+                        </div>
+                        <input type="range" id="haasLSlider" min="0" max="30" step="0.1" value="0">
+                    </div>
+                    <div class="setting">
+                        <div class="setting-head">
+                            <span>يمين</span>
+                            <span class="value" id="haasRVal">18.0ms</span>
+                        </div>
+                        <input type="range" id="haasRSlider" min="0" max="30" step="0.1" value="18">
+                    </div>
+                </div>
+                <div class="setting">
+                    <div class="setting-head">
+                        <span>فلتر التأخير</span>
+                        <span class="value" id="haasLPFVal">12000Hz</span>
+                    </div>
+                    <input type="range" id="haasLPFSlider" min="500" max="20000" step="100" value="12000">
+                </div>
+                <div class="setting">
+                    <div class="setting-head">
+                        <span>تغذية متقاطعة</span>
+                        <span class="value" id="crossfeedVal">0%</span>
+                    </div>
+                    <input type="range" id="crossfeedSlider" min="0" max="100" value="0">
+                </div>
+            </div>
+
+            <!-- Dynamics -->
+            <div class="panel" data-panel="dynamics">
+                <div class="group-title">مستوى الحماية</div>
+                <div class="limiter-group">
+                    <button class="limiter-btn active" data-mode="safe">آمن</button>
+                    <button class="limiter-btn" data-mode="medium">متوسط</button>
+                    <button class="limiter-btn" data-mode="raw">خام</button>
+                </div>
+                <div class="setting">
+                    <div class="setting-head">
+                        <span>تطبيع الجهارة</span>
+                        <label class="toggle">
+                            <input type="checkbox" id="normToggle" checked>
+                            <span class="toggle-track"><span class="toggle-knob"></span></span>
+                        </label>
+                    </div>
+                </div>
+                <div class="setting">
+                    <div class="setting-head">
+                        <span>سرعة التشغيل</span>
+                        <span class="value" id="speedVal">1.00x</span>
+                    </div>
+                    <input type="range" id="speedSlider" min="50" max="200" value="100">
+                </div>
+            </div>
+
+            <!-- Enhance -->
+            <div class="panel" data-panel="enhance">
+                <div class="setting">
+                    <div class="setting-head">
+                        <span>جهير سايكو</span>
+                        <span class="value" id="bassVal">0%</span>
+                    </div>
+                    <input type="range" id="bassSlider" min="0" max="100" value="0">
+                </div>
+                <div class="setting">
+                    <div class="setting-head">
+                        <span>تردد القطع</span>
+                        <span class="value" id="crossVal">120Hz</span>
+                    </div>
+                    <input type="range" id="crossoverSlider" min="60" max="200" step="5" value="120">
+                </div>
+                <div class="setting">
+                    <div class="setting-head">
+                        <span>الصدى</span>
+                        <span class="value" id="reverbVal">0%</span>
+                    </div>
+                    <input type="range" id="reverbSlider" min="0" max="100" value="0">
+                </div>
+                <div class="setting">
+                    <div class="setting-head">
+                        <span>التضخيم</span>
+                        <span class="value" id="boostVal">1.0x</span>
+                    </div>
+                    <input type="range" id="boostSlider" min="0" max="100" value="0">
+                </div>
+            </div>
+
+            <!-- Balance -->
+            <div class="panel" data-panel="balance">
+                <div class="grid-2">
+                    <div class="setting">
+                        <div class="setting-head">
+                            <span>يسار</span>
+                            <span class="value" id="balLVal">100%</span>
+                        </div>
+                        <input type="range" id="balLSlider" min="0" max="200" value="100">
+                    </div>
+                    <div class="setting">
+                        <div class="setting-head">
+                            <span>يمين</span>
+                            <span class="value" id="balRVal">100%</span>
+                        </div>
+                        <input type="range" id="balRSlider" min="0" max="200" value="100">
+                    </div>
+                </div>
+                <button class="btn-outline" id="swapChannels">تبديل القنوات</button>
+                <button class="btn-outline" id="resetAll">إعادة تعيين الكل</button>
+            </div>
         </div>
-      </section>
+    </aside>
 
-      <section class="tab-panel" data-panel="balance">
-        <h3 class="panel-title">توازن القنوات</h3>
-        <div class="grid-2">
-          <div class="row">
-            <label>يسار <span class="badge" id="balLVal">100%</span></label>
-            <input type="range" id="balLSlider" min="0" max="200" value="100">
-          </div>
-          <div class="row">
-            <label>يمين <span class="badge" id="balRVal">100%</span></label>
-            <input type="range" id="balRSlider" min="0" max="200" value="100">
-          </div>
-        </div>
-        <button class="btn btn-ghost" id="swapChannels">تبديل القنوات</button>
-        <button class="btn btn-ghost" id="resetAll">إعادة تعيين الكل</button>
-      </section>
-
-    </div>
-  </aside>
-
-  <script src="audio-engine.js"></script>
-  <script src="script.js"></script>
+    <script src="audio-engine.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
